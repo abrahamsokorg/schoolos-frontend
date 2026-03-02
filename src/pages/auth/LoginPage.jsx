@@ -23,11 +23,14 @@ export default function LoginPage() {
       const { user, tokens } = res.data.data
       setAuth(user, tokens)
 
-      // Load schools
+      // Load schools and match user's current_school_id
       const schoolRes = await schoolsApi.mySchools()
       const schools = schoolRes.data.data
+
       if (schools?.length > 0) {
-        setCurrentSchool(schools[0])
+        const preferred = schools.find(s => s.id === user.current_school_id)
+        const selected = preferred || schools[0]
+        setCurrentSchool(selected)
       }
 
       navigate('/dashboard')
